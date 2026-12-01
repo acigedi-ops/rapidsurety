@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { requireStaff, agencyScope } from '@/lib/auth';
 import { one, q } from '@/lib/db';
+import { site } from '@/lib/site';
 import { STATUSES, statusLabel, fmtDate, fmtDateTime, money, type Status } from '@/lib/status';
 import ActionForm from '@/components/ActionForm';
 import RevealSensitive from '@/components/RevealSensitive';
@@ -33,7 +34,7 @@ export default async function ApplicationDetail({ params }: { params: Promise<{ 
   if (!app) notFound();
   const [events, quotes, docs, bond] = await Promise.all([
     q<{ id: number; kind: string; status: Status | null; body: string; client_visible: boolean; actor_label: string; created_at: string }>('select id, kind, status, body, client_visible, actor_label, created_at from events where application_id = $1 order by created_at desc', [id]),
-    q<{ id: string; carrier: string; premium_cents: number; fee_cents: number; term_months: number; notes: string | null; status: string; sent_at: string | null; accepted_at: string | null }>('select id, carrier, premium_cents, fee_cents, term_months, notes, status, sent_at, accepted_at from quotes where application_id = $1 order by created_at', [id]),
+    q<{ id: string; carrier: string; market: string | null; premium_cents: number; fee_cents: number; term_months: number; notes: string | null; status: string; sent_at: string | null; accepted_at: string | null }>('select id, carrier, market, premium_cents, fee_cents, term_months, notes, status, sent_at, accepted_at from quotes where application_id = $1 order by created_at', [id]),
     q<{ id: string; kind: string; filename: string; size_bytes: number; client_visible: boolean; created_at: string }>('select id, kind, filename, size_bytes, client_visible, created_at from documents where application_id = $1 order by created_at desc', [id]),
     one<{ bond_number: string | null; carrier: string | null; effective_date: string | null; expiry_date: string | null; filed_with: string | null; filing_method: string | null; filed_at: string | null; filing_confirmation: string | null }>('select * from bonds_issued where application_id = $1', [id]),
   ]);
@@ -79,7 +80,7 @@ export default async function ApplicationDetail({ params }: { params: Promise<{ 
                   <thead><tr><th>Carrier</th><th>Premium</th><th>Fee</th><th>Term</th><th>Status</th>{admin && <th />}</tr></thead>
                   <tbody>{quotes.map((x) => (
                     <tr key={x.id}>
-                      <td>{x.carrier}{x.notes && <div className="small muted">{x.notes}</div>}</td>
+                      <td>{x.carrier}{x.market && <div className="small muted">via {x.market}</div>}{x.notes && <div className="small muted">{x.notes}</div>}</td>
                       <td>{money(x.premium_cents)}</td><td>{money(x.fee_cents)}</td><td>{x.term_months} mo</td>
                       <td><span className={`badge badge-${x.status === 'accepted' ? 'paid' : x.status === 'sent' ? 'quoted' : 'pending'}`}>{x.status}</span>{x.accepted_at && <div className="small muted">{fmtDateTime(x.accepted_at)}</div>}</td>
                       {admin && <td>{x.status === 'draft' && <form action={deleteQuote.bind(null, id, x.id)}><button className="link-btn small" type="submit">Remove</button></form>}</td>}
@@ -92,6 +93,7 @@ export default async function ApplicationDetail({ params }: { params: Promise<{ 
             {admin && (
               <>
                 <ActionForm action={addQuote.bind(null, id)} submitLabel="Add quote option" inline>
+                  <div className="field"><label htmlFor="market">Market</label><select id="market" name="market" defaultValue="" style={{ width: 160 }}><option value="">Direct</option>{site.markets.map((m) => <option key={m}>{m}</option>)}</select></div>
                   <div className="field"><label htmlFor="carrier">Carrier</label><input id="carrier" name="carrier" required style={{ width: 160 }} /></div>
                   <div className="field"><label htmlFor="premium">Premium $</label><input id="premium" name="premium" inputMode="decimal" required style={{ width: 110 }} /></div>
                   <div className="field"><label htmlFor="fee">Fee $</label><input id="fee" name="fee" inputMode="decimal" defaultValue="0" style={{ width: 90 }} /></div>

@@ -17,6 +17,8 @@ export const site = {
   legalName: 'Rhino Insurance Group LLC',
   googleReviewsUrl: '',
   carriers: [] as string[], // only carriers you are actually appointed with
+  // Wholesalers / MGAs used to place bonds (internal; shown in the admin quote builder only)
+  markets: ['Propeller Bonds', 'Bond Exchange', 'BTIS'],
 };
 
 // One set of promises, used everywhere so the copy never contradicts itself.

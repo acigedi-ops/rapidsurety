@@ -93,6 +93,7 @@ export async function changeStatus(id: string, _: ActionState, form: FormData): 
 
 const quoteSchema = z.object({
   carrier: z.string().trim().min(1, 'Carrier is required').max(120),
+  market: z.string().trim().max(120).optional(),
   premium: z.coerce.number().positive('Premium must be more than $0'),
   fee: z.coerce.number().min(0).default(0),
   term: z.coerce.number().int().min(1).max(60).default(12),
@@ -104,10 +105,10 @@ export async function addQuote(id: string, _: ActionState, form: FormData): Prom
   await loadApp(u, id);
   const p = quoteSchema.safeParse(Object.fromEntries(form));
   if (!p.success) return { error: p.error.issues[0].message };
-  await q('insert into quotes (application_id, carrier, premium_cents, fee_cents, term_months, notes) values ($1,$2,$3,$4,$5,$6)', [
-    id, p.data.carrier, Math.round(p.data.premium * 100), Math.round(p.data.fee * 100), p.data.term, p.data.notes || null,
+  await q('insert into quotes (application_id, carrier, market, premium_cents, fee_cents, term_months, notes) values ($1,$2,$3,$4,$5,$6,$7)', [
+    id, p.data.carrier, p.data.market || null, Math.round(p.data.premium * 100), Math.round(p.data.fee * 100), p.data.term, p.data.notes || null,
   ]);
-  await addEvent(id, u, 'note', `Quote option added: ${p.data.carrier}, $${p.data.premium.toFixed(2)}`, false);
+  await addEvent(id, u, 'note', `Quote option added: ${p.data.carrier}${p.data.market ? ` via ${p.data.market}` : ''}, $${p.data.premium.toFixed(2)}`, false);
   revalidatePath(path(id));
   return { ok: true };
 }

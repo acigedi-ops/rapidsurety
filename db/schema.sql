@@ -160,3 +160,4 @@ create table if not exists contact_messages (
 
 -- Upgrades for databases created before a column existed
 alter table clients add column if not exists sms_ok boolean not null default true;
+alter table quotes add column if not exists market text; -- wholesaler/MGA the quote came through (internal only)
