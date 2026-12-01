@@ -9,7 +9,7 @@ export const site = {
   email: 'info@rapidsurety.com',
   city: 'Tukwila',
   region: 'WA',
-  streetAddress: '6100 Southcenter Blvd, Unit 312',
+  streetAddress: '6100 Southcenter Blvd',
   postalCode: '98188',
   hours: 'Mon–Fri, 8 AM–5 PM Pacific', // TODO: confirm real hours
   hoursSchema: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
