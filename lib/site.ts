@@ -9,8 +9,8 @@ export const site = {
   email: 'info@rapidsurety.com',
   city: 'Tukwila',
   region: 'WA',
-  streetAddress: '6100 Southcenter Blvd',
-  postalCode: '98188',
+  streetAddress: '', // not shown on the site, per Eduard (office: 6100 Southcenter Blvd, 98188)
+  postalCode: '',
   hours: 'Mon–Fri, 8 AM–5 PM Pacific', // TODO: confirm real hours
   hoursSchema: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
   licenseNumber: '1364653', // WAOIC agency license (NPN 22229265)
