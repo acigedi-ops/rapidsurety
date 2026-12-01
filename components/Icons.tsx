@@ -9,7 +9,7 @@ export const Arrow = ({ size = 18 }: { size?: number }) => (
 );
 export const Logo = ({ light = false }: { light?: boolean }) => (
   <span className={light ? 'logo logo-light' : 'logo'}>
-    <span className="logo-mark" aria-hidden="true">RS</span>
-    <span className="logo-word">Rapid<b>Surety</b></span>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/logo.webp" alt="Rapid Surety" width={136} height={40} />
   </span>
 );

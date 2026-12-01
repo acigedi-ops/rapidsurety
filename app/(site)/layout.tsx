@@ -54,7 +54,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div className="footer-brand">
-            <Logo light />
+            <Logo />
             <p>Washington surety bonds, quoted by a licensed agent. {promise.apply}. {promise.quote}.</p>
             <p>Rapid Surety is a trade name of {site.legalName}{site.licenseNumber ? `, WA agency license #${site.licenseNumber}` : ''}.</p>
           </div>

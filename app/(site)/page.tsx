@@ -44,7 +44,7 @@ export default function Home() {
             </div>
           </div>
           <div className="chat" aria-label="Example of how a quote arrives by text">
-            <div className="chat-head"><span className="logo-mark" aria-hidden="true">RS</span> Rapid Surety</div>
+            <div className="chat-head">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="chat-avatar" src="/favicon.webp" alt="" width={32} height={32} /> Rapid Surety</div>
             <div className="bubble">Got your $30,000 contractor bond application. Shopping it with our carriers now.<time>1:12 PM</time></div>
             <div className="bubble">Your quote is ready: <strong>$342/yr</strong>. Review, pay and e-sign here: rapidsurety.com/account<time>1:37 PM</time></div>
             <div className="bubble me">Paid and signed ✓</div>
