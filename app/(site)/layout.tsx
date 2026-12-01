@@ -43,7 +43,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             {nav.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
           <div className="header-actions">
-            <Link className="header-login" href="/account">Client login</Link>
+            <Link className="btn btn-outline btn-sm header-login" href="/account">Client login</Link>
             <a className="header-phone" href={site.phoneHref}><Phone /><span>{site.phone}</span></a>
             <Link className="btn btn-primary btn-sm" href="/get-quote">Get a quote</Link>
             <MobileMenu links={nav} phone={site.phone} phoneHref={site.phoneHref} />

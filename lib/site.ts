@@ -19,6 +19,15 @@ export const site = {
   carriers: [] as string[], // only carriers you are actually appointed with
   // Wholesalers / MGAs used to place bonds (internal; shown in the admin quote builder only)
   markets: ['Propeller Bonds', 'Bond Exchange', 'BTIS'],
+  // Carriers shown in the "Trusted Bond Partners" strip (reached through the markets above).
+  // Logos live in /public/partners; width/height are the file's pixel size.
+  partners: [
+    { name: 'The Hartford', src: '/partners/hartford.webp', w: 136, h: 96 },
+    { name: 'Travelers', src: '/partners/travelers.webp', w: 446, h: 96 },
+    { name: 'CNA Surety', src: '/partners/cna.webp', w: 691, h: 96 },
+    { name: 'Nationwide', src: '/partners/nationwide.webp', w: 316, h: 96 },
+    { name: 'Liberty Mutual', src: '/partners/liberty-mutual.webp', w: 334, h: 96 },
+  ],
 };
 
 // One set of promises, used everywhere so the copy never contradicts itself.

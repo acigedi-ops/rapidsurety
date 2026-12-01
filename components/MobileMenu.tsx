@@ -16,6 +16,7 @@ export default function MobileMenu({ links, phone, phoneHref }: { links: [string
           ))}
           <Link href="/account" onClick={() => setOpen(false)}>Client login</Link>
           <a href={phoneHref}>Call {phone}</a>
+          <Link className="btn btn-primary" href="/get-quote" onClick={() => setOpen(false)}>Get a quote</Link>
         </nav>
       )}
     </>

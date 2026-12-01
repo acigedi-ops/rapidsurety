@@ -62,22 +62,28 @@ p { margin: 0 0 1em; }
 .logo-light { color: #fff; }
 .logo-light .logo-mark { background: #fff; color: var(--navy); }
 .logo-light .logo-word b { color: #5fd197; }
-.main-nav { display: flex; gap: 24px; margin-left: 12px; }
+.main-nav { flex: 1; display: flex; justify-content: center; gap: 28px; }
 .main-nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
 .main-nav a:hover, .main-nav a[aria-current='page'] { color: var(--green); }
-.header-actions { margin-left: auto; display: flex; align-items: center; gap: 16px; }
-.header-phone { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; }
-.header-login { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
-.header-login:hover { color: var(--ink); }
-.menu-btn { display: none; background: none; border: 0; padding: 6px; color: var(--ink); cursor: pointer; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-phone { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; padding: 0 6px; }
+.header-actions .btn-sm { height: 38px; display: inline-flex; align-items: center; }
+.menu-btn { display: none; background: #fff; border: 1px solid var(--line); border-radius: 10px; width: 42px; height: 42px; align-items: center; justify-content: center; color: var(--ink); cursor: pointer; }
 .mobile-nav { border-top: 1px solid var(--line); padding: 8px 20px 16px; display: grid; }
 .mobile-nav a { padding: 12px 0; color: var(--ink); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--line); }
+.mobile-nav .btn { margin-top: 14px; border-bottom: 0; color: #fff; }
+@media (max-width: 1080px) {
+  .header-login { display: none !important; }
+}
 @media (max-width: 860px) {
-  .main-nav, .header-login { display: none; }
+  .main-nav { display: none; }
+  .header-actions { margin-left: auto; }
+  .header-phone { width: 42px; height: 42px; justify-content: center; padding: 0; border: 1px solid var(--line); border-radius: 10px; }
   .header-phone span { display: none; }
   .menu-btn { display: inline-flex; }
-  .header-actions .btn-sm { padding: 7px 10px; font-size: 0.85rem; }
-  .header-row { gap: 12px; }
+}
+@media (max-width: 560px) {
+  .header-actions .btn-sm { display: none; } /* the sticky bottom bar has the quote button */
 }
 
 /* Hero */
@@ -286,3 +292,21 @@ p { margin: 0 0 1em; }
 .auth-box { max-width: 420px; margin: 64px auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px; box-shadow: var(--shadow); }
 .auth-box h1 { font-family: var(--sans); font-size: 1.4rem; }
 .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+
+/* Trusted bond partners strip */
+.partners { background: var(--bg-soft); }
+.partners .section-head { margin-left: auto; margin-right: auto; text-align: center; }
+.partners-row img[src*='hartford'] { height: 60px; }
+.partners-track { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.partners-marquee { display: flex; width: max-content; animation: partners-scroll 30s linear infinite; }
+.partners-track:hover .partners-marquee { animation-play-state: paused; }
+.partners-row { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+.partners-row li { flex: none; padding: 0 40px; }
+.partners-row img { display: block; height: 44px; width: auto; max-width: 200px; object-fit: contain; opacity: 0.85; }
+@keyframes partners-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 560px) { .partners-row li { padding: 0 24px; } .partners-row img { height: 34px; max-width: 150px; } }
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee { animation: none; width: auto; justify-content: center; flex-wrap: wrap; }
+  .partners-row[aria-hidden] { display: none; }
+  .partners-row { flex-wrap: wrap; justify-content: center; row-gap: 20px; }
+}
