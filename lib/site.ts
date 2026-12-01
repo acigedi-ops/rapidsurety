@@ -14,7 +14,7 @@ export const site = {
   hours: 'Mon–Fri, 8 AM–5 PM Pacific', // TODO: confirm real hours
   hoursSchema: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
   licenseNumber: '', // TODO: WA insurance producer license # (required before launch)
-  legalName: '', // TODO: e.g. 'Rapid Surety LLC'
+  legalName: 'Rhino Insurance Group', // TODO: confirm exact legal entity name (e.g. '... LLC')
   googleReviewsUrl: '',
   carriers: [] as string[], // only carriers you are actually appointed with
 };

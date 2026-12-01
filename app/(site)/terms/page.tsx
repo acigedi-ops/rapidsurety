@@ -20,7 +20,7 @@ export default function Terms() {
           <h2>Website use</h2>
           <p>Information on this site is general and is not legal advice. Requirements can change; confirm your bond requirements with the agency that requires it.</p>
           <h2>Contact</h2>
-          <p>{site.legalName || site.name} · {site.email} · {site.phone}</p>
+          <p>{site.legalName} dba Rapid Surety · {site.email} · {site.phone}</p>
         </div>
       </section>
     </>

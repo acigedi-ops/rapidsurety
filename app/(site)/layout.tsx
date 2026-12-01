@@ -13,7 +13,8 @@ function orgSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'InsuranceAgency',
-    name: site.legalName || site.name,
+    name: site.name,
+    legalName: site.legalName,
     url: site.url,
     telephone: '+1-800-700-9181',
     email: site.email,
@@ -55,7 +56,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <div className="footer-brand">
             <Logo light />
             <p>Washington surety bonds, quoted by a licensed agent. {promise.apply}. {promise.quote}.</p>
-            {site.licenseNumber && <p>WA Insurance Producer License #{site.licenseNumber}</p>}
+            <p>Rapid Surety is a trade name of {site.legalName}{site.licenseNumber ? `, WA agency license #${site.licenseNumber}` : ''}.</p>
           </div>
           <div>
             <h2 className="footer-h">Popular bonds</h2>
@@ -91,7 +92,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <div className="wrap footer-bottom">
-          <span>© {year} {site.legalName || site.name}. All rights reserved.</span>
+          <span>© {year} {site.legalName}, doing business as Rapid Surety. All rights reserved.</span>
           <span>All bonds are subject to underwriting approval by the issuing surety.</span>
         </div>
       </footer>

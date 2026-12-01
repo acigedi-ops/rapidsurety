@@ -39,7 +39,7 @@ export default async function BondPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     serviceType: b.name,
-    provider: { '@type': 'InsuranceAgency', name: site.legalName || site.name, url: site.url },
+    provider: { '@type': 'InsuranceAgency', name: site.name, legalName: site.legalName, url: site.url },
     areaServed: { '@type': 'State', name: 'Washington' },
   };
   const crumbsSchema = {

@@ -9,7 +9,7 @@ export default function Privacy() {
       <div className="page-head"><div className="wrap"><h1>Privacy policy</h1><p>Last updated December 1, 2026</p></div></div>
       <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap prose">
-          <p>{site.legalName || site.name} (&quot;we&quot;) is a surety bond agency. This policy explains what information we collect when you use this website or apply for a bond, and how we use and protect it.</p>
+          <p>{site.legalName}, doing business as Rapid Surety (&quot;we&quot;), is a surety bond agency. This policy explains what information we collect when you use this website or apply for a bond, and how we use and protect it.</p>
           <h2>What we collect</h2>
           <ul>
             <li><strong>Contact details:</strong> name, business name, email, phone, and addresses.</li>
@@ -28,7 +28,7 @@ export default function Privacy() {
           <h2>Your choices</h2>
           <p>You can ask to see, correct, or delete your information, subject to record-keeping requirements, by emailing <a href={`mailto:${site.email}`}>{site.email}</a> or calling {site.phone}.</p>
           <h2>Contact</h2>
-          <p>{site.legalName || site.name}, {site.city}, {site.region}. {site.email} · {site.phone}</p>
+          <p>{site.legalName} dba Rapid Surety, {site.city}, {site.region}. {site.email} · {site.phone}</p>
         </div>
       </section>
     </>
