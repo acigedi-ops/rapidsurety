@@ -20,7 +20,9 @@ services:
       - key: DATA_ENCRYPTION_KEY
         sync: false   # set once: `openssl rand -hex 32`. Never change it after launch.
       - key: SITE_URL
-        value: https://rapidsurety.com
+        sync: false   # the preview's onrender.com URL now; https://rapidsurety.com after DNS cutover
+      - key: ALLOW_INDEXING
+        sync: false   # set to true only once rapidsurety.com points here
       - key: AGENT_ALERT_EMAIL
         value: info@rapidsurety.com
       - key: RESEND_API_KEY
