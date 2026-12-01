@@ -31,7 +31,8 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
 h3 { font-size: 1.125rem; }
 p { margin: 0 0 1em; }
-.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+.wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 1024px) { .wrap { padding: 0 40px; } }
 .narrow { max-width: 760px; }
 .muted { color: var(--muted); }
 .small { font-size: 0.875rem; }
