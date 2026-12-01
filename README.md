@@ -42,3 +42,12 @@ Phone, hours, license number, address and other details live in `lib/site.ts`. E
 ## Roadmap (not built yet)
 
 Stripe payment links and Dropbox Sign e-signature on the quote page, renewal reminders, two-way texting inbox, commission statements, 2-factor for staff, instant pricing for notary bonds.
+
+### First admin without a shell
+If the host has no shell, set `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_NAME` and `BOOTSTRAP_ADMIN_PASSWORD_HASH`
+(a bcrypt hash) on the web service. The next start creates that admin only if no admin exists yet. Remove the
+variables after the first sign-in.
+
+### Search indexing
+Robots and an `X-Robots-Tag` header block all indexing until `ALLOW_INDEXING=true`. Set it, and `SITE_URL=https://rapidsurety.com`,
+only after the domain points at this app.
