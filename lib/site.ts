@@ -9,12 +9,12 @@ export const site = {
   email: 'info@rapidsurety.com',
   city: 'Tukwila',
   region: 'WA',
-  streetAddress: '', // TODO: street address (footer + Google schema)
-  postalCode: '',
+  streetAddress: '6100 Southcenter Blvd, Unit 312',
+  postalCode: '98188',
   hours: 'Mon–Fri, 8 AM–5 PM Pacific', // TODO: confirm real hours
   hoursSchema: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' },
-  licenseNumber: '', // TODO: WA insurance producer license # (required before launch)
-  legalName: 'Rhino Insurance Group', // TODO: confirm exact legal entity name (e.g. '... LLC')
+  licenseNumber: '1364653', // WAOIC agency license (NPN 22229265)
+  legalName: 'Rhino Insurance Group LLC',
   googleReviewsUrl: '',
   carriers: [] as string[], // only carriers you are actually appointed with
 };
